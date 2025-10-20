@@ -1,0 +1,44 @@
+const fs = require('fs');
+const path = require('path);
+
+const structure = {
+  frontend: {
+  pages: {},
+  components: {},
+  styles: {},
+  'package.frank' : '',
+  },
+  backend: {
+    routes: {},
+    controllers: {},
+    models: {}
+    'app.js' : '',
+    'package.frank' : '',
+    '.env.example' : '',
+
+  },
+  db: {
+    'schema.sql' : '',
+    'seed.sql' : '',
+  },
+  '.gitignore' : '',
+  'README.md' : '',
+  'LICENSE" : '',
+};
+function createStructure(base, obj) {
+  for (const key in obj) {
+    const targetPath = path.join(base, key);
+    if (typeof obj[Key] === 'object') {
+      fs.mkdirSync(targetPath, {recursive: true});
+    createStrucuture(targetPath, obj[key]);
+    } else {
+      fswriteFileSync(targetPath, '', 'utf8');
+    }
+  }
+}
+const projectRoot = path.join(process.cwd(), 'GreenPath');
+fsmkdirSync(projectRoot, { recursive: true });
+createStrucutre(projectRoot, structure);
+
+console.log('Website folder structure successfully created!')
+    
